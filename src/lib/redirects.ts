@@ -11,7 +11,7 @@ export function whatsappUrl(message?: string): string {
 export const LINKS = {
   github: 'https://github.com/arunkjojo',
   linkedin: 'https://www.linkedin.com/in/arunkjojo',
-  resume: '/docs/Arun-Jojo_Senior-DevOps-Engineer_Resume.pdf',
+  resume: '/docs/Arun_Jojo_Senior_DevOps_Engineer_Cloud_CICD_Resume.pdf',
 } as const
 
 /**

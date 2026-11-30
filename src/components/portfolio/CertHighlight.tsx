@@ -2,12 +2,12 @@ import { useRef } from 'react'
 import type { PointerEvent } from 'react'
 import { ArrowUpRight, ShieldCheck } from 'lucide-react'
 import { useTranslation } from '../../lib/i18n'
+import { pursuing } from '../../data/portfolio'
 
-const KCSA_URL = 'https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/'
 const MAX_TILT_DEG = 6
 
 export default function CertHighlight() {
-  const { t, language } = useTranslation()
+  const { t } = useTranslation()
   const cardRef = useRef<HTMLDivElement>(null)
 
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -27,30 +27,34 @@ export default function CertHighlight() {
   }
 
   return (
-    <section aria-labelledby="kcsa-title" className="cert-3d-scene mb-16">
+    <section aria-labelledby="pursuing-title" className="cert-3d-scene mb-16">
       <div ref={cardRef} className="cert-3d-card" onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
-        <div className="cert-3d-inner flex flex-col gap-4 p-6 md:flex-row md:items-center md:p-8">
-          <div className="cert-3d-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl">
-            <ShieldCheck className="h-7 w-7 text-[var(--lagoon-deep)]" aria-hidden="true" />
-          </div>
-          <div className="flex-1">
-            <p className="island-kicker mb-1">{t.kcsa.kicker}</p>
-            <h2 id="kcsa-title" className="mb-2 text-xl font-bold leading-snug text-[var(--sea-ink)] md:text-2xl" lang="en">
-              {t.kcsa.title}
-            </h2>
-            <p className="m-0 text-sm text-[var(--sea-ink-soft)] md:text-base" lang={language}>
-              {t.kcsa.desc}
-            </p>
-          </div>
-          <a
-            href={KCSA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-4 py-2 text-sm font-bold text-[var(--lagoon-deep)] no-underline transition hover:bg-[var(--link-bg-hover)] md:self-center"
-          >
-            {t.kcsa.link}
-            <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
-          </a>
+        <div className="cert-3d-inner flex flex-col gap-5 p-6 md:p-8">
+          <p id="pursuing-title" className="island-kicker m-0">{t.certifications.pursuing}</p>
+          <ul className="m-0 grid list-none gap-5 p-0 md:grid-cols-2">
+            {pursuing.map((cert) => (
+              <li key={cert.title} className="flex items-start gap-4" lang="en">
+                <div className="cert-3d-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl">
+                  <ShieldCheck className="h-7 w-7 text-[var(--lagoon-deep)]" aria-hidden="true" />
+                </div>
+                <div className="flex-1">
+                  <h2 className="mb-1 text-lg font-bold leading-snug text-[var(--sea-ink)] md:text-xl">{cert.title}</h2>
+                  <p className="m-0 mb-2 text-sm text-[var(--sea-ink-soft)]">{cert.issuer}</p>
+                  {cert.url && (
+                    <a
+                      href={cert.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1.5 text-xs font-bold text-[var(--lagoon-deep)] no-underline transition hover:bg-[var(--link-bg-hover)]"
+                    >
+                      {cert?.button ?? 'View'}
+                      <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

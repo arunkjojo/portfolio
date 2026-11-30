@@ -1,11 +1,10 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import type { ComponentType } from 'react'
 import { ExternalLink, FileText, Github, LinkIcon, Linkedin, MessageCircle } from 'lucide-react'
 import { useTranslation } from '../lib/i18n'
 import { LINKS, getConfiguredRedirect, whatsappUrl } from '../lib/redirects'
 
-// Build-time constant (VITE_REDIRECT_URL), so resolve once.
 const TARGET = getConfiguredRedirect()
 
 export const Route = createFileRoute('/r')({
@@ -13,6 +12,22 @@ export const Route = createFileRoute('/r')({
 })
 
 function RedirectPage() {
+  const { t } = useTranslation()
+
+  useEffect(() => {
+    const prevTitle = document.title
+    const robots = document.querySelector('meta[name="robots"]')
+    const prevRobots = robots?.getAttribute('content') ?? 'index, follow'
+
+    document.title = `${t.redirect.linksTitle} | Arun Jojo`
+    robots?.setAttribute('content', 'noindex, follow')
+
+    return () => {
+      document.title = prevTitle
+      robots?.setAttribute('content', prevRobots)
+    }
+  }, [t.redirect.linksTitle])
+
   return TARGET ? <Redirecting href={TARGET} /> : <LinksList />
 }
 
@@ -23,7 +38,12 @@ function Redirecting({ href }: { href: string }) {
     window.location.replace(href)
   }, [href])
 
-  const host = new URL(href, window.location.origin).host
+  let host = href
+  try {
+    host = new URL(href, window.location.origin).host
+  } catch {
+    host = href
+  }
 
   return (
     <main className="page-wrap px-4 pb-16 pt-32">
@@ -69,9 +89,9 @@ function LinksList() {
             </li>
           ))}
         </ul>
-        <a href="/" className="text-sm font-semibold text-[var(--lagoon-deep)] underline">
+        <Link to="/" className="text-sm font-semibold text-[var(--lagoon-deep)] underline">
           {t.redirect.backHome}
-        </a>
+        </Link>
       </section>
     </main>
   )

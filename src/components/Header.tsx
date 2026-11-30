@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from '@tanstack/react-router'
 import { Menu, X } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 import { useTranslation } from '../lib/i18n'
@@ -32,25 +33,25 @@ export default function Header() {
 
           {/* AJ Logo */}
           <h2 className="m-0 flex-shrink-0 text-base font-semibold tracking-tight">
-            <a
-              href="/"
+            <Link
+              to="/"
               className="inline-flex items-center gap-2 rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1.5 text-sm text-[var(--sea-ink)] no-underline shadow-[0_8px_24px_rgba(30,90,72,0.08)] sm:px-4 sm:py-2"
             >
               <span className="h-2 w-2 rounded-full bg-[linear-gradient(90deg,#56c6be,#7ed3bf)]" />
               AJ
-            </a>
+            </Link>
           </h2>
 
           {/* Desktop Navigation Link Menu (Hidden below 1024px) */}
           <div className="hidden lg:flex items-center gap-x-6 text-sm font-semibold">
-            <a href="/" className="nav-link">{t.nav.home}</a>
-            <a href="/about" className="nav-link">{t.nav.about}</a>
-            <a href="/#experience" className="nav-link">{t.nav.experience}</a>
-            <a href="/#skills" className="nav-link">{t.nav.skills}</a>
-            <a href="/#certifications" className="nav-link">{t.nav.certifications}</a>
-            <a href="/#projects" className="nav-link">{t.nav.projects}</a>
-            <a href="/#education" className="nav-link">{t.nav.education}</a>
-            <a href="/#contact" className="nav-link">{t.nav.contact}</a>
+            <Link to="/" className="nav-link">{t.nav.home}</Link>
+            <Link to="/about" className="nav-link">{t.nav.about}</Link>
+            <Link to="/" hash="experience" className="nav-link">{t.nav.experience}</Link>
+            <Link to="/" hash="skills" className="nav-link">{t.nav.skills}</Link>
+            <Link to="/" hash="certifications" className="nav-link">{t.nav.certifications}</Link>
+            <Link to="/" hash="projects" className="nav-link">{t.nav.projects}</Link>
+            <Link to="/" hash="education" className="nav-link">{t.nav.education}</Link>
+            <Link to="/" hash="contact" className="nav-link">{t.nav.contact}</Link>
           </div>
 
           {/* Right Action Tray (Language & Theme selectors, socials) */}
@@ -129,12 +130,14 @@ export default function Header() {
           </button>
         </div>
         <div className="flex flex-col gap-5 text-base font-bold">
-          <a href="#" className="nav-link" onClick={() => setIsOpen(false)}>{t.nav.home}</a>
-          <a href="#experience" className="nav-link" onClick={() => setIsOpen(false)}>{t.nav.experience}</a>
-          <a href="#projects" className="nav-link" onClick={() => setIsOpen(false)}>{t.nav.projects}</a>
-          <a href="#skills" className="nav-link" onClick={() => setIsOpen(false)}>{t.nav.skills}</a>
-          <a href="#certifications" className="nav-link" onClick={() => setIsOpen(false)}>{t.nav.certifications}</a>
-          <a href="#contact" className="nav-link" onClick={() => setIsOpen(false)}>{t.nav.contact}</a>
+          <Link to="/" className="nav-link" onClick={() => setIsOpen(false)}>{t.nav.home}</Link>
+          <Link to="/about" className="nav-link" onClick={() => setIsOpen(false)}>{t.nav.about}</Link>
+          <Link to="/" hash="experience" className="nav-link" onClick={() => setIsOpen(false)}>{t.nav.experience}</Link>
+          <Link to="/" hash="skills" className="nav-link" onClick={() => setIsOpen(false)}>{t.nav.skills}</Link>
+          <Link to="/" hash="certifications" className="nav-link" onClick={() => setIsOpen(false)}>{t.nav.certifications}</Link>
+          <Link to="/" hash="projects" className="nav-link" onClick={() => setIsOpen(false)}>{t.nav.projects}</Link>
+          <Link to="/" hash="education" className="nav-link" onClick={() => setIsOpen(false)}>{t.nav.education}</Link>
+          <Link to="/" hash="contact" className="nav-link" onClick={() => setIsOpen(false)}>{t.nav.contact}</Link>
         </div>
       </div>
     </>

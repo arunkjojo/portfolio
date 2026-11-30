@@ -9,18 +9,24 @@ import Skills from '../components/portfolio/Skills'
 import Certifications from '../components/portfolio/Certifications'
 import Education from '../components/portfolio/Education'
 import Contact from '../components/portfolio/Contact'
+import { profile } from '../data/portfolio'
 
 export const Route = createFileRoute('/')({ component: App })
 
 function App() {
+  useEffect(() => {
+    document.title = `Arun Jojo | ${profile.headline.replace('|', '-')}`
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://arunkjojo.vercel.app/')
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', 'https://arunkjojo.vercel.app/')
+  }, [])
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible')
-          } else {
-            entry.target.classList.remove('is-visible')
+            observer.unobserve(entry.target)
           }
         })
       },
