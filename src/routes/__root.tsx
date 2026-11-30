@@ -1,4 +1,4 @@
-import { Outlet, createRootRoute } from '@tanstack/react-router'
+import { Outlet, createRootRoute, useRouterState } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
@@ -19,11 +19,23 @@ function RootDocument() {
 
 function RootDocumentContent() {
   const { language } = useTranslation()
+  const location = useRouterState({ select: (s) => s.location })
 
   useEffect(() => {
     document.documentElement.lang = language
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
   }, [language])
+
+  useEffect(() => {
+    if (location.hash) {
+      const target = document.getElementById(location.hash.replace(/^#/, ''))
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' })
+        return
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+  }, [location.pathname, location.hash])
 
   return (
     <div className="min-h-screen bg-[var(--bg-base)] flex flex-col font-sans transition-colors duration-300">

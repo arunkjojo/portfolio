@@ -1,40 +1,7 @@
-import { useState, useEffect } from 'react'
 import { Download, Github, Linkedin, Mail, MessageSquareMoreIcon } from 'lucide-react'
 import { useTranslation } from '../../lib/i18n'
 import SpeakButton from './SpeakButton'
-
-// Typewriter Subtitle Component
-function Typewriter({ text }: { text: string }) {
-  const [displayedText, setDisplayedText] = useState('')
-  const [isCompleted, setIsCompleted] = useState(false)
-
-  useEffect(() => {
-    setDisplayedText('')
-    setIsCompleted(false)
-
-    if (!text) return
-
-    let index = 0
-    const interval = window.setInterval(() => {
-      setDisplayedText(text.slice(0, index + 1))
-      index += 1
-
-      if (index >= text.length) {
-        window.clearInterval(interval)
-        setIsCompleted(true)
-      }
-    }, 45)
-
-    return () => window.clearInterval(interval)
-  }, [text])
-
-  return (
-    <span className="relative">
-      {displayedText}
-      {!isCompleted && <span className="animate-blink border-r-2 border-[var(--lagoon-deep)] ml-0.5" />}
-    </span>
-  )
-}
+import { profile, RESUME_PATH } from '../../data/portfolio'
 
 export default function Hero() {
   const { t, language } = useTranslation()
@@ -52,9 +19,9 @@ export default function Hero() {
             {t.hero.title}
           </h1>
 
-          {/* Subtitle / Role with Typewriter animation */}
-          <p className="text-lg md:text-xl font-bold text-[var(--lagoon-deep)] tracking-wide mb-6 uppercase min-h-[28px] md:min-h-[32px]">
-            <Typewriter text={t.hero.subtitle} />
+          {/* Subtitle / Role */}
+          <p className="mb-6 max-w-3xl text-lg font-bold leading-snug tracking-wide text-[var(--lagoon-deep)] md:text-xl" lang="en">
+            {profile.headline}
           </p>
 
           {/* Mobile-Only Portrait Image (positioned between subtitle and bio description) */}
@@ -81,8 +48,8 @@ export default function Hero() {
           
           <div className="flex flex-wrap gap-4 items-center">
             <a
-              href="/docs/Arun-Jojo_Senior-DevOps-Engineer_Resume.pdf"
-              download="Arun-Jojo_Senior-DevOps-Engineer_Resume.pdf"
+              href={RESUME_PATH}
+              download
               className="inline-flex items-center gap-2 rounded-full border border-[rgba(50,143,151,0.3)] bg-[rgba(79,184,178,0.16)] px-6 py-3 text-sm font-bold text-[var(--lagoon-deep)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(79,184,178,0.26)] shadow-sm cursor-pointer"
             >
               <Download className="h-4 w-4" /> {t.hero.downloadCv}
@@ -97,7 +64,7 @@ export default function Hero() {
 
           <div className="flex gap-5 mt-8">
             <a
-              href="https://www.linkedin.com/in/arunkjojo"
+              href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--sea-ink-soft)] hover:text-[var(--sea-ink)] transition"
@@ -106,7 +73,7 @@ export default function Hero() {
               <Linkedin className="h-6 w-6" />
             </a>
             <a
-              href="https://github.com/arunkjojo"
+              href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--sea-ink-soft)] hover:text-[var(--sea-ink)] transition"
@@ -115,7 +82,7 @@ export default function Hero() {
               <Github className="h-6 w-6" />
             </a>
             <a
-              href="mailto:arunkjojo@gmail.com"
+              href={`mailto:${profile.email}`}
               className="text-[var(--sea-ink-soft)] hover:text-[var(--sea-ink)] transition"
               aria-label="Email"
             >

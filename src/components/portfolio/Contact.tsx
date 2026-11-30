@@ -1,5 +1,7 @@
 import { Globe, Mail, MessageSquareMore, Linkedin } from 'lucide-react'
 import { useTranslation } from '../../lib/i18n'
+import { profile } from '../../data/portfolio'
+import { whatsappUrl } from '../../lib/redirects'
 
 export default function Contact() {
   const { t } = useTranslation()
@@ -8,9 +10,9 @@ export default function Contact() {
     {
       label: t.contact.website,
       icon: <Linkedin className="h-5 w-5 text-[var(--lagoon-deep)] flex-shrink-0" />,
-      link: 'https://www.linkedin.com/in/arunkjojo',
+      link: profile.linkedin,
       value: (
-        <a href="https://www.linkedin.com/in/arunkjojo" target="_blank" rel="noopener noreferrer" className="hover:underline text-[var(--sea-ink)] font-bold">
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline text-[var(--sea-ink)] font-bold">
           arunkjojo
         </a>
       )
@@ -18,20 +20,20 @@ export default function Contact() {
     {
       label: t.contact.email,
       icon: <Mail className="h-5 w-5 text-[var(--lagoon-deep)] flex-shrink-0" />,
-      link: 'mailto:arunkjojo@gmail.com',
+      link: `mailto:${profile.email}`,
       value: (
-        <a href="mailto:arunkjojo@gmail.com" className="hover:underline text-[var(--sea-ink)] font-bold break-all">
-          arunkjojo@gmail.com
+        <a href={`mailto:${profile.email}`} className="hover:underline text-[var(--sea-ink)] font-bold break-all">
+          {profile.email}
         </a>
       )
     },
     {
       label: t.contact.phone,
       icon: <MessageSquareMore className="h-5 w-5 text-[var(--lagoon-deep)] flex-shrink-0" />,
-      link: 'https://wa.me/919400247717',
+      link: whatsappUrl(),
       value: (
-        <a href="https://wa.me/919400247717" className="hover:underline text-[var(--sea-ink)] font-bold whitespace-nowrap">
-          +91 94002 47717
+        <a href={whatsappUrl()} className="hover:underline text-[var(--sea-ink)] font-bold whitespace-nowrap">
+          {profile.phone}
         </a>
       )
     },

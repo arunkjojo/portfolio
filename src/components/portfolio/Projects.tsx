@@ -1,48 +1,10 @@
-import { Terminal } from 'lucide-react'
+import { Github, Terminal } from 'lucide-react'
 import { useTranslation } from '../../lib/i18n'
+import { projects } from '../../data/portfolio'
 import SpeakButton from './SpeakButton'
 
 export default function Projects() {
-  const { t, language } = useTranslation()
-
-  const projectList = [
-    {
-      name: 'Market Place Web App',
-      typeLabel: t.projects.professional,
-      description: t.projects.marketplace,
-      tags: ['React.js', 'Node.js', 'Express.js', 'PostgreSQL', 'Supabase', 'Docker']
-    },
-    {
-      name: 'Voice Translation App',
-      typeLabel: t.projects.professional,
-      description: t.projects.voiceTranslation,
-      tags: ['React Native', 'Android', 'WebRTC', 'Redux Toolkit', 'Audio Conversion']
-    },
-    {
-      name: 'Ecommerce Application',
-      typeLabel: t.projects.professional,
-      description: t.projects.ecommerce,
-      tags: ['Next.js', 'Stripe API', 'Redux', 'Bootstrap', 'Node.js']
-    },
-    {
-      name: 'SaaS Application',
-      typeLabel: t.projects.professional,
-      description: t.projects.saas,
-      tags: ['React', 'Node.js', 'Docker', 'GitHub Actions', 'CI/CD']
-    },
-    {
-      name: 'Shop-store Native App',
-      typeLabel: t.projects.professional,
-      description: t.projects.shopStore,
-      tags: ['React Native', 'PWA Service Worker', 'Firebase', 'Google Play Store']
-    },
-    {
-      name: 'IIoT Live Monitoring System',
-      typeLabel: t.projects.personal,
-      description: t.projects.iiot,
-      tags: ['React.js', 'WebSockets', 'Node.js', 'PostgreSQL', 'Real-time Charting']
-    }
-  ]
+  const { t } = useTranslation()
 
   return (
     <section id="projects" className="mb-16 scroll-mt-20">
@@ -52,33 +14,56 @@ export default function Projects() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {projectList.map((proj, idx) => (
-          <article key={idx} className="island-shell feature-card rounded-2xl p-6 flex flex-col justify-between animate-fade-in">
+        {projects.map((proj) => (
+          <article key={proj.name} lang="en" className="island-shell feature-card rounded-2xl p-6 flex flex-col justify-between gap-4 animate-fade-in">
             <div>
               <div className="flex justify-between items-start gap-4 mb-3">
-                <div>
-                  <h3 className="text-lg font-bold text-[var(--sea-ink)]">{proj.name}</h3>
-                  {/* <span className="text-[10px] text-[var(--sea-ink-soft)] font-bold uppercase tracking-wider bg-[var(--chip-bg)] border border-[var(--chip-line)] px-2 py-0.5 rounded-full mt-1.5 inline-block">
-                    {proj.typeLabel}
-                  </span> */}
-                </div>
+                <h3 className="text-lg font-bold leading-snug text-[var(--sea-ink)]">{proj.name}</h3>
                 <div className="flex-shrink-0">
-                  <SpeakButton text={`${proj.name}. ${proj.description}`} lang={language} />
+                  <SpeakButton
+                    text={`${proj.name}. ${proj.problem} ${proj.architecture.join('. ')}. ${proj.outcome}`}
+                    lang="en"
+                  />
                 </div>
               </div>
+
               <p className="text-sm text-[var(--sea-ink-soft)] mb-3 leading-relaxed">
-                {proj.description}
+                <strong className="text-[var(--sea-ink)]">{t.projects.problem}: </strong>
+                {proj.problem}
+              </p>
+
+              <p className="mb-1 text-sm font-bold text-[var(--sea-ink)]">{t.projects.architecture}</p>
+              <ol className="mb-3 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-[var(--sea-ink-soft)]">
+                {proj.architecture.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+
+              <p className="text-sm text-[var(--sea-ink-soft)] leading-relaxed">
+                <strong className="text-[var(--sea-ink)]">{t.projects.outcome}: </strong>
+                {proj.outcome}
               </p>
             </div>
 
             <div>
               <div className="flex flex-wrap gap-1.5">
-                {proj.tags.map((tag, tIdx) => (
-                  <span key={tIdx} className="text-[10px] font-bold text-[var(--sea-ink-soft)] bg-[var(--chip-bg)] border border-[var(--chip-line)] px-2 py-0.5 rounded-full uppercase tracking-wider">
+                <span className="sr-only">{t.projects.stack}:</span>
+                {proj.stack.map((tag) => (
+                  <span key={tag} className="text-[10px] font-bold text-[var(--sea-ink-soft)] bg-[var(--chip-bg)] border border-[var(--chip-line)] px-2 py-0.5 rounded-full uppercase tracking-wider">
                     {tag}
                   </span>
                 ))}
               </div>
+              {proj.link && (
+                <a
+                  href={proj.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-[var(--lagoon-deep)]"
+                >
+                  <Github className="h-4 w-4" /> {t.projects.viewSource}
+                </a>
+              )}
             </div>
           </article>
         ))}

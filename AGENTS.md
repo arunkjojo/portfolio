@@ -118,7 +118,7 @@ The application is a full-featured, static-rendered portfolio SPA built using a 
 ```text
 personal-portfolio/
 ├── public/                 # Static asset delivery
-│   ├── docs/Arun-Jojo_Senior-DevOps-Engineer_Resume.pdf     # Extracted PDF Resume
+│   ├── docs/Arun_Jojo_Senior_DevOps_Engineer_Cloud_CICD_Resume.pdf     # Extracted PDF Resume
 │   └── images/portrait.jpg # Profile Photo
 ├── src/                    # Application source code
 │   ├── components/         # Shared & layout components
