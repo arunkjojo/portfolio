@@ -11,38 +11,32 @@ export default function Contact() {
       label: t.contact.website,
       icon: <Linkedin className="h-5 w-5 text-[var(--lagoon-deep)] flex-shrink-0" />,
       link: profile.linkedin,
-      value: (
-        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline text-[var(--sea-ink)] font-bold">
-          arunkjojo
-        </a>
-      )
+      external: true,
+      value: <span className="group-hover:underline text-[var(--sea-ink)] font-bold">arunkjojo</span>,
     },
     {
       label: t.contact.email,
       icon: <Mail className="h-5 w-5 text-[var(--lagoon-deep)] flex-shrink-0" />,
       link: `mailto:${profile.email}`,
-      value: (
-        <a href={`mailto:${profile.email}`} className="hover:underline text-[var(--sea-ink)] font-bold break-all">
-          {profile.email}
-        </a>
-      )
+      external: false,
+      value: <span className="group-hover:underline text-[var(--sea-ink)] font-bold break-all">{profile.email}</span>,
     },
     {
       label: t.contact.phone,
       icon: <MessageSquareMore className="h-5 w-5 text-[var(--lagoon-deep)] flex-shrink-0" />,
       link: whatsappUrl(),
+      external: true,
       value: (
-        <a href={whatsappUrl()} className="hover:underline text-[var(--sea-ink)] font-bold whitespace-nowrap">
-          {profile.phone}
-        </a>
-      )
+        <span className="group-hover:underline text-[var(--sea-ink)] font-bold whitespace-nowrap">{profile.phone}</span>
+      ),
     },
     {
       label: t.contact.location,
       icon: <Globe className="h-5 w-5 text-[var(--lagoon-deep)] flex-shrink-0" />,
-      link: '/',
-      value: <span className="text-[var(--sea-ink)] font-bold">{t.contact.locationVal}</span>
-    }
+      link: null,
+      external: false,
+      value: <span className="text-[var(--sea-ink)] font-bold">{t.contact.locationVal}</span>,
+    },
   ]
 
   return (
@@ -53,19 +47,41 @@ export default function Contact() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {contactItems.map((item, idx) => (
-          <a href={item.link} target="_blank" rel="noopener noreferrer" key={idx} className="island-shell p-5 rounded-2xl flex flex-col items-center justify-center text-center gap-2">
-            <div className="flex items-center gap-2 overflow-hidden">
-              {item.icon}
-              <span className="text-sm overflow-hidden text-ellipsis">
-                {item.value}
+        {contactItems.map((item) => {
+          const cardContent = (
+            <>
+              <div className="flex items-center gap-2 overflow-hidden">
+                {item.icon}
+                <span className="text-sm overflow-hidden text-ellipsis">{item.value}</span>
+              </div>
+              <span className="text-[10px] font-bold text-[var(--sea-ink-soft)] uppercase tracking-wider block">
+                {item.label}
               </span>
-            </div>
-            <span className="text-[10px] font-bold text-[var(--sea-ink-soft)] uppercase tracking-wider block">
-              {item.label}
-            </span>
-          </a>
-        ))}
+            </>
+          )
+
+          if (!item.link) {
+            return (
+              <div
+                key={item.label}
+                className="island-shell p-5 rounded-2xl flex flex-col items-center justify-center text-center gap-2"
+              >
+                {cardContent}
+              </div>
+            )
+          }
+
+          return (
+            <a
+              key={item.label}
+              href={item.link}
+              {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className="group island-shell p-5 rounded-2xl flex flex-col items-center justify-center text-center gap-2 no-underline"
+            >
+              {cardContent}
+            </a>
+          )
+        })}
       </div>
     </section>
   )
