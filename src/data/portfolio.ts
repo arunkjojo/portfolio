@@ -6,7 +6,7 @@ export const RESUME_PATH = '/docs/Arun_Jojo_Senior_DevOps_Engineer_Cloud_CICD_Re
 
 export const profile = {
   name: 'Arun Jojo',
-  headline: 'Senior DevOps Engineer | Cloud Infrastructure, CI/CD & Release Automation',
+  headline: 'Senior DevOps Engineer | Cloud, K3 & CI/CD',
   positioning:
     '1+ year of dedicated DevOps, Cloud Infrastructure & Release Engineering experience, backed by 5+ years of enterprise full-stack software engineering.',
   location: 'Ernakulam, Kerala, India',
